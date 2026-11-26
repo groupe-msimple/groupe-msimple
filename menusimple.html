@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Découvrez la carte de SIMPLE à Tinghir : pizzas, tacos, grillades, burgers, pâtes, salades et boissons. Livraison gratuite sur toutes les commandes.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>La Carte | SIMPLE Tinghir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Carte | SIMPLE Tinghir">
+<meta property="og:description" content="Découvrez notre carte et profitez de la livraison gratuite sur toutes les commandes.">
+<meta property="og:image" content="../logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{
+    --bg:#080808;
+    --panel:#111;
+    --panel2:#171717;
+    --gold:#f59e0b;
+    --gold2:#ffd27a;
+    --muted:#a6a6a6;
+    --line:rgba(245,158,11,.2);
+    --white:#f8f6f1;
+}
+
+*{box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.wrap{
+    width:min(1180px,calc(100% - 36px));
+    margin:auto;
+}
+
+:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:4px;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(8,8,8,.96);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.nav{
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    min-width:0;
+}
+
+.brand img{
+    width:58px;
+    height:54px;
+    object-fit:contain;
+}
+
+.brand-text{
+    font:700 23px 'Playfair Display',serif;
+    letter-spacing:.19em;
+}
+
+.brand-text span,
+.footbrand span{
+    color:var(--gold);
+}
+
+.navright{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back-home{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 15px;
+    border:1px solid rgba(245,158,11,.35);
+    border-radius:30px;
+    color:#e9e4da;
+    font-size:11px;
+    font-weight:600;
+    transition:.3s ease;
+}
+
+.back-home i{color:var(--gold)}
+
+.back-home:hover{
+    background:var(--gold);
+    color:#17110a;
+    border-color:var(--gold);
+}
+
+.back-home:hover i{color:#17110a}
+
+/* LANGUAGE */
+
+.simple-language{
+    position:relative;
+    z-index:110;
+}
+
+.language-trigger{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 14px;
+    background:#171717;
+    border:1px solid rgba(245,158,11,.35);
+    border-radius:30px;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    transition:.3s ease;
+}
+
+.language-trigger:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+}
+
+.language-trigger .fa-globe{
+    color:var(--gold);
+    font-size:14px;
+}
+
+.language-arrow{
+    font-size:9px;
+    color:#aaa;
+    transition:transform .3s ease;
+}
+
+.simple-language.open .language-arrow{
+    transform:rotate(180deg);
+}
+
+.language-dropdown{
+    position:absolute;
+    top:calc(100% + 11px);
+    right:0;
+    width:165px;
+    padding:7px;
+    background:#111;
+    border:1px solid rgba(245,158,11,.3);
+    border-radius:13px;
+    box-shadow:0 15px 35px rgba(0,0,0,.55);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-8px);
+    transition:.25s ease;
+}
+
+.simple-language.open .language-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.language-dropdown button{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px;
+    background:transparent;
+    border:0;
+    border-radius:8px;
+    color:#ddd;
+    font-size:12px;
+    text-align:left;
+    transition:.2s ease;
+}
+
+.language-dropdown button:hover,
+.language-dropdown button.active{
+    background:rgba(245,158,11,.1);
+    color:var(--gold);
+}
+
+.language-code{
+    color:var(--gold);
+    font-size:10px;
+    font-weight:700;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height:520px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    border-bottom:1px solid rgba(245,158,11,.16);
+    padding:60px 20px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.58),
+            rgba(0,0,0,.78)
+        ),
+        url("../images/réservationsimple.webp") center/cover no-repeat;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+}
+
+.hero h1 {
+    font:600 clamp(48px,9vw,88px) 'Playfair Display',serif;
+    margin:15px 0 8px;
+}
+
+.goldline {
+    height:2px;
+    width:70px;
+    background:var(--gold);
+    margin:20px auto;
+}
+
+.hero p {
+    color:#eee;
+    max-width:540px;
+    line-height:1.8;
+    margin:0 auto;
+    font-size:14px;
+}
+
+.hero .sub {
+    margin-top:22px;
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+}
+
+@media (max-width:768px) {
+    .hero {
+        min-height:420px;
+        padding:45px 16px;
+        background-position:center;
+    }
+}
+
+/* ================= GENERAL SECTIONS ================= */
+
+.section{padding:70px 0}
+
+.section-head{
+    text-align:center;
+    margin-bottom:38px;
+}
+
+.kicker{
+    font-size:10px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+}
+
+h2{
+    font:600 clamp(30px,5vw,44px) 'Playfair Display',serif;
+    margin:12px 0;
+}
+
+.section-head p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* ================= FAVORITES ================= */
+
+.favorites-section{background:#080808}
+
+.favorites-title{
+    max-width:700px;
+    margin:12px auto;
+    line-height:1.25;
+}
+
+.favorites-title em{
+    color:var(--gold);
+    font-weight:500;
+}
+
+.favorites{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:19px;
+    align-items:start;
+}
+
+.fav{
+    position:relative;
+    overflow:hidden;
+    background:#111;
+    border:1px solid rgba(245,158,11,.16);
+    border-radius:13px;
+    transition:transform .35s ease,border-color .35s ease;
+}
+
+.fav:nth-child(even){margin-top:36px}
+
+.fav:hover{
+    transform:translateY(-7px);
+    border-color:rgba(245,158,11,.65);
+}
+
+.fav-image{
+    height:290px;
+    overflow:hidden;
+    background:#171717;
+}
+
+.fav img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .7s ease;
+}
+
+.fav:hover img{transform:scale(1.07)}
+
+.favbody{padding:19px 17px 21px}
+
+.favbody small{
+    color:var(--gold);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-size:9px;
+}
+
+.favbody h3{
+    font:600 19px 'Playfair Display',serif;
+    margin:9px 0;
+}
+
+.favbody p{
+    font-size:12px;
+    line-height:1.8;
+    color:var(--muted);
+    margin:0;
+    min-height:65px;
+}
+
+.fav-cta{
+    margin:65px auto 0;
+    padding:35px 20px;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:
+        radial-gradient(ellipse at 50% 0,rgba(245,158,11,.12),transparent 65%),
+        #111;
+}
+
+.fav-cta h3{
+    font:600 30px 'Playfair Display',serif;
+    margin:12px 0;
+}
+
+.fav-cta p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.fav-cta a{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:12px;
+    padding:13px 24px;
+    border-radius:30px;
+    background:var(--gold);
+    color:#17110a;
+    font-size:12px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.fav-cta a:hover{
+    background:var(--gold2);
+    transform:translateY(-2px);
+}
+
+/* ================= MENU ================= */
+
+.menu-area{
+    background:#0d0d0d;
+    border-top:1px solid #1c1c1c;
+}
+
+.toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:space-between;
+    align-items:center;
+    margin:26px 0;
+}
+
+.search{
+    flex:1;
+    min-width:220px;
+    max-width:390px;
+    background:#151515;
+    border:1px solid #333;
+    border-radius:30px;
+    padding:13px 18px;
+    color:white;
+    outline:none;
+}
+
+.search:focus{border-color:var(--gold)}
+
+.chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:4px 1px 12px;
+    scrollbar-width:thin;
+    scrollbar-color:#6c4a17 #151515;
+}
+
+.chip{
+    white-space:nowrap;
+    border:1px solid #333;
+    background:#141414;
+    color:#ddd;
+    border-radius:30px;
+    padding:10px 15px;
+    font-size:12px;
+    transition:.2s;
+}
+
+.chip:hover,
+.chip.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#17110a;
+}
+
+.category{
+    margin:42px 0 0;
+    scroll-margin-top:100px;
+}
+
+.cathead{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    margin-bottom:20px;
+}
+
+.cat-image{
+    width:76px;
+    height:76px;
+    flex-shrink:0;
+    overflow:hidden;
+    border-radius:10px;
+    border:1px solid rgba(245,158,11,.3);
+    background:#171717;
+}
+
+.cat-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+}
+
+.cat-image:hover img{transform:scale(1.08)}
+
+.cathead .symbol{
+    display:none;
+}
+
+.cathead h3{
+    font:600 27px 'Playfair Display',serif;
+    margin:0;
+}
+
+.cathead p{
+    font-size:11px;
+    color:var(--muted);
+    margin:4px 0 0;
+}
+
+.cathead:after{
+    content:"";
+    height:1px;
+    background:linear-gradient(90deg,var(--line),transparent);
+    flex:1;
+}
+
+.items{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    background:#131313;
+    border:1px solid #242424;
+    border-radius:10px;
+    padding:15px 17px;
+    min-height:64px;
+    transition:.2s;
+}
+
+.item:hover{
+    border-color:rgba(245,158,11,.55);
+    background:#181511;
+}
+
+.itemname{font-size:14px;font-weight:600}
+
+.itemdesc{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:5px;
+    line-height:1.5;
+}
+
+.itemprice{
+    white-space:nowrap;
+    color:var(--gold2);
+    font-weight:700;
+    font-size:14px;
+}
+
+.note{
+    color:#b8a88d;
+    font-size:12px;
+    margin-top:13px;
+}
+
+.empty{
+    display:none;
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+}
+
+/* ================= MENU CTA ================= */
+
+.cta{
+    margin:70px auto 0;
+    padding:40px 22px;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:
+        radial-gradient(ellipse at 50% 0,rgba(245,158,11,.12),transparent 65%),
+        #111;
+}
+
+.cta h2{font-size:32px}
+
+.cta p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.cta a{
+    display:inline-block;
+    margin-top:12px;
+    padding:13px 23px;
+    border-radius:30px;
+    background:var(--gold);
+    color:#16110a;
+    font-weight:700;
+    font-size:12px;
+    transition:.3s;
+}
+
+.cta a:hover{
+    background:var(--gold2);
+    transform:translateY(-2px);
+}
+
+/* ================= FOOTER ================= */
+
+#footer-simple{
+    position:relative;
+    overflow:hidden;
+    background:#050505;
+    border-top:1px solid rgba(245,158,11,.2);
+    padding:65px 0 0;
+}
+
+.simple-social-content{
+    display:grid;
+    grid-template-columns:.9fr 1.4fr;
+    gap:55px;
+    align-items:center;
+    padding-bottom:55px;
+}
+
+.social-intro{
+    max-width:420px;
+}
+
+.footer-logo{
+    width:90px;
+    height:75px;
+    object-fit:contain;
+    margin-bottom:20px;
+}
+
+.footbrand{
+    font:600 24px 'Playfair Display',serif;
+    letter-spacing:.2em;
+    color:white;
+    margin-bottom:12px;
+}
+
+.social-intro h2{
+    font-size:34px;
+    line-height:1.3;
+    margin:13px 0;
+}
+
+.social-title-accent{
+    color:var(--gold);
+    font-style:italic;
+}
+
+.social-intro p{
+    color:#96918a;
+    font-size:12px;
+    line-height:1.9;
+    max-width:390px;
+}
+
+.social-cards{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+
+.social-card{
+    min-height:175px;
+    padding:25px 17px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:space-between;
+    text-align:left;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:4px;
+    background:#0c0c0c;
+    transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+
+.social-card:hover{
+    border-color:rgba(201,154,73,.6);
+    background:#12100c;
+    transform:translateY(-4px);
+}
+
+.social-card i{
+    font-size:23px;
+    color:#c99a49;
+}
+
+.social-card strong{
+    font:600 17px 'Playfair Display',serif;
+    color:#f4f0e8;
+}
+
+.social-card small{
+    color:#8d8981;
+    font-size:10px;
+    letter-spacing:.06em;
+}
+
+.simple-footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:22px 0;
+}
+
+.footer-bottom-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    color:#898989;
+    font-size:11px;
+}
+
+.footer-credit{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    flex-wrap:wrap;
+}
+
+.footer-credit a{
+    color:var(--gold);
+    font-weight:700;
+    transition:.2s;
+}
+
+.footer-credit a:hover{color:var(--gold2)}
+
+/* ================= FLOATING BUTTONS ================= */
+
+.top{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:48px;
+    height:48px;
+    display:none;
+    place-items:center;
+    border:1px solid rgba(201,154,73,.55);
+    border-radius:50%;
+    background:#111;
+    color:#d6aa62;
+    font-size:15px;
+    z-index:90;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+    transition:all .3s ease;
+}
+
+.top:hover{
+    background:#c99a49;
+    color:#080808;
+    border-color:#c99a49;
+    transform:translateY(-4px);
+}
+
+.whatsapp-float{
+    position:fixed;
+    right:18px;
+    bottom:76px;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#25D366;
+    color:white;
+    font-size:27px;
+    box-shadow:0 6px 22px rgba(0,0,0,.4);
+    z-index:90;
+    transition:transform .25s ease;
+}
+
+.whatsapp-float:hover{transform:scale(1.08)}
+
+/* ================= RTL ================= */
+
+[dir="rtl"] .delivery-inner{direction:rtl}
+
+[dir="rtl"] .cathead{
+    direction:rtl;
+}
+
+[dir="rtl"] .cathead:after{
+    background:linear-gradient(270deg,var(--line),transparent);
+}
+
+[dir="rtl"] .item,
+[dir="rtl"] .favbody,
+[dir="rtl"] .social-intro{
+    text-align:right;
+}
+
+[dir="rtl"] .language-dropdown{
+    right:auto;
+    left:0;
+}
+
+[dir="rtl"] .back-home{
+    flex-direction:row-reverse;
+}
+
+[dir="rtl"] .footer-bottom-inner{
+    direction:rtl;
+}
+
+[dir="rtl"] .social-card{
+    align-items:flex-end;
+    text-align:right;
+}
+
+[dir="rtl"] .top{
+    right:auto;
+    left:22px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .favorites{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .fav:nth-child(even){margin-top:25px}
+
+    .fav-image{height:260px}
+
+    .simple-social-content{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .social-intro{
+        max-width:600px;
+    }
+}
+
+@media(max-width:600px){
+
+    .wrap{width:calc(100% - 26px)}
+
+    .nav{
+        min-height:68px;
+        gap:8px;
+    }
+
+    .brand{gap:7px}
+
+    .brand img{
+        width:43px;
+        height:43px;
+    }
+
+    .brand-text{
+        font-size:18px;
+        letter-spacing:.12em;
+    }
+
+    .navright{gap:7px}
+
+    .back-home{
+        padding:9px 10px;
+        gap:6px;
+        font-size:10px;
+    }
+
+    .back-home span{display:none}
+
+    .language-trigger{
+        padding:9px 11px;
+        gap:8px;
+    }
+
+    .language-dropdown{width:150px}
+
+    .delivery-banner{padding:11px 8px}
+
+    .delivery-title{
+        font-size:10px;
+        letter-spacing:.08em;
+    }
+
+    .delivery-subtitle{font-size:9px}
+
+    .hero{
+        min-height:330px;
+        padding:40px 0;
+    }
+
+    .hero p{
+        font-size:13px;
+        padding:0 8px;
+    }
+
+    .section{padding:50px 0}
+
+    .section-head{margin-bottom:27px}
+
+    .favorites{gap:11px}
+
+    .fav:nth-child(even){margin-top:18px}
+
+    .fav-image{height:175px}
+
+    .favbody{padding:13px 11px 15px}
+
+    .favbody h3{font-size:16px}
+
+    .favbody p{
+        font-size:11px;
+        min-height:75px;
+    }
+
+    .fav-cta{margin-top:45px}
+
+    .fav-cta h3{font-size:25px}
+
+    .items{grid-template-columns:1fr}
+
+    .toolbar{align-items:stretch}
+
+    .search{max-width:none}
+
+    .cathead h3{font-size:23px}
+
+    .cat-image{
+        width:64px;
+        height:64px;
+    }
+
+    .social-cards{gap:8px}
+
+    .social-card{
+        min-height:125px;
+        padding:14px 8px;
+    }
+
+    .social-card i{font-size:22px}
+
+    .social-card strong{font-size:12px}
+
+    .social-card small{font-size:9px}
+
+    .social-intro h2{font-size:29px}
+
+    .footer-bottom-inner{
+        flex-direction:column;
+        text-align:center;
+        gap:12px;
+    }
+
+    .top{
+        right:14px;
+        bottom:14px;
+    }
+
+    [dir="rtl"] .top{
+        right:auto;
+        left:14px;
+    }
+
+    .whatsapp-float{
+        right:14px;
+        bottom:68px;
+        width:49px;
+        height:49px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+    <div class="wrap nav">
+
+        <a class="brand" href="../simple.html" aria-label="Retour à SIMPLE">
+            <img loading="lazy" src="../images/logo.webp" alt="Logo SIMPLE" fetchpriority="high">
+            <span class="brand-text">SIMPLE</span>
+        </a>
+
+        <div class="navright">
+
+            <a href="../simple.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span data-i18n="backHome">Retour au restaurant</span>
+            </a>
+
+            <div class="simple-language">
+
+                <button class="language-trigger"
+                        id="languageTrigger"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="languageDropdown"
+                        aria-label="Choisir la langue">
+
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="currentLanguage">FR</span>
+                    <i class="fa-solid fa-chevron-down language-arrow"></i>
+
+                </button>
+
+                <div class="language-dropdown" id="languageDropdown">
+
+                     <button class="lang-btn active"
+          type="button"
+          data-lang="fr"
+          aria-label="Français">
+    🇫🇷 FR
+  </button>
+
+  <button class="lang-btn"
+          type="button"
+          data-lang="en"
+          aria-label="English">
+    🇬🇧 EN
+  </button>
+
+  <button class="lang-btn"
+          type="button"
+          data-lang="ar"
+          aria-label="العربية">
+    🇲🇦 AR
+  </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</header>
+<main>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="eyebrow" data-i18n="eyebrow">
+        SIMPLE · TINGHIR
+    </div>
+
+    <h1 data-i18n="heroTitle">
+        Notre Carte
+    </h1>
+
+    <div class="goldline"></div>
+
+    <p data-i18n="heroText">
+        Une cuisine généreuse, des saveurs authentiques et le plaisir de partager chaque instant.
+    </p>
+
+    <div class="sub" data-i18n="heroSub">
+        L'EXCELLENCE DU GOÛT
+    </div>
+
+</section>
+
+<!-- ================= FAVORITES ================= -->
+
+<section class="section favorites-section">
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="kicker" data-i18n="signature">
+                LES INCONTOURNABLES
+            </div>
+
+            <h2 class="favorites-title" data-i18n="favoritesTitle">
+                Les favoris de nos clients.
+            </h2>
+
+            <p data-i18n="favoritesText">
+                Découvrez les saveurs qui font le succès de SIMPLE.
+            </p>
+
+        </div>
+
+     <div class="favorites">
+
+    <article class="fav">
+        <div class="fav-image">
+            <img loading="lazy"
+                 class="fav-image-element"
+                 src="images/emncepoulet.webp"
+                 alt="Émincé de poulet SIMPLE"
+                 decoding="async">
+        </div>
+
+                <div class="favbody">
+                    <small data-i18n="favTag1">GOURMANDISE</small>
+                    <h3>EMINCE De Poulet</h3>
+                    <p data-i18n="favDesc1">
+                        Un classique de la maison, à déguster chaud et généreux.
+                    </p>
+                </div>
+            </article>
+
+            <article class="fav">
+               <div class="fav-image">
+    <img loading="lazy"
+         class="fav-image-element"
+         src="images/pizzamsimple.webp"
+         alt="Pizza M-Simple"
+         decoding="async">
+</div>
+
+                <div class="favbody">
+                    <small data-i18n="favTag2">SIGNATURE</small>
+                    <h3>PIZZA M.SIMPLE</h3>
+                    <p data-i18n="favDesc2">
+                        Une pizza généreuse et gourmande, pour les amateurs de saveurs authentiques.
+                    </p>
+                </div>
+            </article>
+
+            <article class="fav">
+               <div class="fav-image">
+    <img loading="lazy"
+         class="fav-image-element"
+         src="images/salades.webp"
+         alt="Salade fraîche SIMPLE"
+         decoding="async">
+</div>
+
+                <div class="favbody">
+                    <small data-i18n="favTag3">FRAÎCHEUR</small>
+                    <h3>SALADE d'Avocat & Crevettes</h3>
+                    <p data-i18n="favDesc3">
+                        De la fraîcheur, des couleurs et un mélange de saveurs dans l'assiette.
+                    </p>
+                </div>
+            </article>
+
+            <article class="fav">
+               <div class="fav-image">
+    <img loading="lazy"
+         class="fav-image-element"
+         src="/images/brochete.WEBP"
+         alt="Brochettes grillées SIMPLE"
+         decoding="async">
+</div>
+
+                <div class="favbody">
+                    <small data-i18n="favTag4">AU FEU DE BOIS</small>
+                    <h3>BROCHETTES</h3>
+                    <p data-i18n="favDesc4">
+                        Le plaisir des grillades, relevé par le caractère de la cuisson au feu.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="fav-cta">
+
+            <div class="kicker" data-i18n="discover">À VOUS DE CHOISIR</div>
+
+            <h3 data-i18n="favCtaTitle">Retrouvez toutes nos saveurs.</h3>
+
+            <p data-i18n="favCtaText">
+                Retrouvez toutes nos saveurs dans la carte de Simple.
+            </p>
+
+            <a href="#menu">
+                <span data-i18n="favCtaButton">Découvrir</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= MENU ================= -->
+
+<section class="section menu-area" id="menu-section">
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="kicker" data-i18n="discover">À VOUS DE CHOISIR</div>
+
+            <h2 data-i18n="menuTitle">Explorez notre menu</h2>
+
+            <p data-i18n="menuText">
+                Des envies légères aux plats les plus généreux.
+            </p>
+
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                id="search"
+                class="search"
+                type="search"
+                placeholder="Rechercher un plat..."
+                data-i18n-placeholder="search"
+                aria-label="Rechercher un plat">
+
+        </div>
+
+       
+
+        <div id="menu"></div>
+
+        <div class="empty" id="empty" data-i18n="empty">
+            Aucun plat trouvé.
+        </div>
+
+        <div class="cta">
+
+            <div class="kicker" data-i18n="enjoy">UN MOMENT À PARTAGER</div>
+
+            <h2 data-i18n="ctaTitle">Votre prochaine pause gourmande</h2>
+
+            <p data-i18n="ctaText">
+                Une envie particulière ? Contactez-nous.
+            </p>
+
+            <a
+                href="https://wa.me/212666437076"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="ctaButton">
+                CONTACTER SUR WHATSAPP
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="footer-simple">
+
+    <div class="wrap">
+
+        <div class="simple-social-content">
+
+            <div class="social-intro">
+
+                <img loading="lazy"
+                    src="../images/logo.webp"
+                    alt="Logo SIMPLE"
+                    class="footer-logo"
+                    loading="lazy"
+                    decoding="async">
+
+                <div class="kicker" data-i18n="socialKicker">
+                    SOCIAL EXPERIENCE
+                </div>
+
+                <h2>
+                    <span data-i18n="socialTitleLead">Restez</span>
+                    <span class="social-title-accent" data-i18n="socialTitleAccent">connectés</span>
+                </h2>
+
+                <p data-i18n="socialText">
+                    Entrez dans l’univers Simple.
+                    Retrouvez nos actualités, échangez avec nous et découvrez notre univers.
+                </p>
+
+            </div>
+
+            <div class="social-cards">
+
+                <a
+                    class="social-card"
+                    href="https://www.facebook.com/share/1DFnyaAsCs/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook SIMPLE">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <strong>Facebook</strong>
+                    <small data-i18n="socialFollow">Suivez-nous</small>
+
+                </a>
+
+                <a
+                    class="social-card"
+                    href="https://wa.me/212666437076"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp SIMPLE">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <strong>WhatsApp</strong>
+                    <small data-i18n="socialContact">Contactez-nous</small>
+
+                </a>
+
+                <a
+                    class="social-card"
+                    href="https://maps.app.goo.gl/f9r6TNRKpeRhZrZe9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Localisation SIMPLE">
+
+                    <i class="fa-solid fa-location-dot"></i>
+                    <strong data-i18n="socialLocation">Localisation</strong>
+                    <small data-i18n="socialFind">Nous trouver</small>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="simple-footer-bottom">
+
+        <div class="wrap footer-bottom-inner">
+
+            <div data-i18n="copyright">
+                ©️ 2026 Groupe M.Simple · Tous droits réservés
+            </div>
+
+            <div class="footer-credit">
+
+                <span data-i18n="madeBy">Site réalisé par</span>
+
+                <a
+                    href="https://www.instagram.com/veraaagency?stkn=YTduM2E2NTQxYXEx&wa_status_inline=true"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Veraa Agency
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+
+<a
+    href="https://wa.me/212666437076"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contacter SIMPLE sur WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<!-- ================= BACK TO TOP ================= -->
+
+<button
+    class="top"
+    id="top"
+    aria-label="Retour en haut"
+    type="button">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script>
+/* ================= MENU DATA ================= */
+
+const categories = [
+
+{
+key:'pizza',icon:'🍕',
+title:{fr:'Pizzas',en:'Pizzas',ar:'بيتزا'},
+image:'../images/pizzas.webp',
+items:[
+['Margarita',35],['Thon',40],['Végétarienne',40],
+['Poulet',40],['Viande hachée',45],['Saucisse',45],
+['4 Fromages',50],['Calzon',50],['4 Saisons',55],
+['Fruits de Mer',60],['Royale',60],['Pepperoni',65],
+['M-Simple',70,'Sauce tomate, pepperoni, viande hachée, jambon, poivron et olives.'],
+['Saumon',70]
+]},
+
+{
+key:'tacos',icon:'🌮',
+title:{fr:'Tacos',en:'Tacos',ar:'طاكوس'},
+image:'../images/tacos.webp',
+note:{
+fr:'Supplément gratiné : +5 DH',
+en:'Gratin topping: +5 DH',
+ar:'إضافة الغراتان: +5 دراهم'
+},
+items:[
+['Poulet',35],['Saucisse',35],['Viande hachée',40],
+['Mixte',40],['Nuggets',40],['Fruits de mer',55],
+['Cordon Bleu',40],['Végétarien',40]
+]},
+
+{
+key:'sandwich',icon:'🥪',
+title:{fr:'Sandwichs',en:'Sandwiches',ar:'ساندويتشات'},
+image:'../images/sandwichs.webp',
+items:[
+['Fromage',20],['Thon',20],['Poulet',25],
+['Viande hachée',30],['Saucisse',25],['Foie',30],
+['Mixte',30],['Nuggets',30],['Cordon Bleu',30],
+['Fruits de mer',35]
+]},
+
+{
+key:'panini',icon:'🥖',
+title:{fr:'Paninis',en:'Paninis',ar:'بانيني'},
+image:'../images/panini.webp',
+items:[
+['Fromage',25],['Thon',25],['Poulet',25],
+['Viande hachée',30],['Foie',30],['Mixte',30],
+['Nuggets',30],['Saucisse',25],['Cordon Bleu',30],
+['Fruits de mer',35]
+]},
+
+{
+key:'burgers',icon:'🍔',
+title:{fr:'Burgers',en:'Burgers',ar:'برغر'},
+image:'../images/burgers.webp',
+items:[
+['Hamburger',30],['Chicken Burger',30],
+['Double Chicken Burger',40],['Burger de Simple',45],
+['Big Burger',40]
+]},
+
+{
+key:'plats',icon:'🔥',
+title:{fr:'Plats & grillades',en:'Main courses & grills',ar:'الأطباق والمشاوي'},
+image:'../images/grillades.webp',
+items:[
+['Nuggets',40],['Émincé de poulet',55],
+['Émincé de bœuf',65],['Chicken Crispy',55],
+['Cordon Bleu',55],['Steak de poulet grillé',60],
+['Filet de bœuf',80],['Brochettes de poulet',50],
+['Brochettes de saucisse',50],
+['Brochettes de viande hachée',55],
+['Brochettes de viande',60],['Brochettes de foie',60],
+['Brochettes mixtes',60]
+]},
+
+{
+key:'salades',icon:'🥗',
+title:{fr:'Salades',en:'Salads',ar:'سلطات'},
+image:'../images/salades.webp',
+items:[
+['Marocaine',25],['Fruits',25],['Niçoise',35],
+['César',40],['Avocat & crevettes',55],
+['Mexicaine',35],['M-Simple',55]
+]},
+
+{
+key:'pates',icon:'🍝',
+title:{fr:'Pâtes',en:'Pasta',ar:'معكرونة'},
+image:'../images/pates.webp',
+items:[
+['Bolognaise',50],['Poulet sauce blanche',40],
+['Carbonara',45],['Arrabiata',40],
+['Végétarienne',35],['Thon',40],
+['4 Fromages',45],['Fruits de mer',55],
+['Poulet sauce champignon',45]
+]},
+
+{
+key:'pasticcio',icon:'🧀',
+title:{fr:'Pasticcio',en:'Pasticcio',ar:'باستيتشيو'},
+image:'../images/pasticcio.webp',
+items:[
+['Poulet',35],['Viande hachée',40],
+['Jambon',40],['Mixte',45],
+['Nuggets',40],['Fruits de mer',55]
+]},
+
+{
+key:'gratins',icon:'🧀',
+title:{fr:'Gratins',en:'Gratins',ar:'غراتان'},
+image:'../images/gratine.webp',
+items:[
+['Poulet',40],['Fruits de mer',55],
+['Viande hachée',45],['Végétarien',40],
+['Jambon',40],['Mixte',50]
+]},
+
+{
+key:'bogiuto',icon:'🍽️',
+title:{fr:'Bogiuto',en:'Bogiuto',ar:'بوغيتو'},
+image:'../images/bogito.webp',
+items:[
+['Poulet',45],['Viande hachée',50],['Mixte',50]
+]},
+
+{
+key:'jus',icon:'🥤',
+title:{fr:'Jus frais',en:'Fresh juices',ar:'عصائر طازجة'},
+image:'../images/plaisair.webp',
+items:[
+['Orange',20],['Citron',20],['Banane',20],
+['Pomme',20],['Avocat',20],['Mangue',25],
+['Ananas',25],['Fraise',25],['Kiwi',25],
+['Panaché',25],['Carotte',25],['Concombre',25],
+['Betterave',25],['Pêche',25],
+['Avocat à l’orange',25],
+['Avocat aux fruits secs',30]
+]},
+
+{
+key:'boissons',icon:'🥤',
+title:{fr:'Boissons',en:'Drinks',ar:'مشروبات'},
+image:'../images/boissons.webp',
+items:[
+['Soda',10],['Eau minérale ½ L',5],
+['Eau minérale 1,5 L',10],['Oulmès',10],
+['Boisson énergisante',15],['Red Bull',25],
+['Orangina',10]
+]},
+
+{
+key:'supp',icon:'🍟',
+title:{fr:'Suppléments',en:'Extras',ar:'إضافات'},
+image:'../images/supp.webp',
+items:[
+['Supplément',5],['Supplément',10],
+['Supplément frites',10],['6 pièces de nuggets',25]
+]}
+
+];
+
+/* ================= TRANSLATIONS ================= */
+
+const translations = {
+
+fr:{
+backHome:'Retour au restaurant',
+deliveryTitle:'LIVRAISON GRATUITE',
+deliveryText:'Sur toutes les commandes · Sans minimum d’achat',
+eyebrow:'SIMPLE · TINGHIR',
+heroTitle:'La Carte',
+heroText:'Une cuisine généreuse, des saveurs authentiques et le plaisir de partager chaque instant.',
+heroSub:'FRESH · GENEROUS · SIMPLE',
+signature:'LES INCONTOURNABLES',
+favoritesTitle:'Les favoris de nos clients.',
+favoritesText:'Découvrez les saveurs qui font le succès de SIMPLE.',
+favTag1:'GOURMANDISE',
+favTag2:'SIGNATURE',
+favTag3:'FRAÎCHEUR',
+favTag4:'AU FEU DE BOIS',
+favDesc1:'Un classique de la maison, à déguster chaud et généreux.',
+favDesc2:'Une pizza généreuse et gourmande, pour les amateurs de saveurs authentiques.',
+favDesc3:"De la fraîcheur, des couleurs et un mélange de saveurs dans l'assiette.",
+favDesc4:'Le plaisir des grillades, relevé par le caractère de la cuisson au feu.',
+discover:'À VOUS DE CHOISIR',
+favCtaTitle:'Retrouvez toutes nos saveurs.',
+favCtaText:'Retrouvez toutes nos saveurs dans la carte de Simple.',
+favCtaButton:'Découvrir',
+menuTitle:'Explorez notre menu',
+menuText:'Des envies légères aux plats les plus généreux.',
+search:'Rechercher un plat...',
+empty:'Aucun plat trouvé.',
+enjoy:'UN MOMENT À PARTAGER',
+ctaTitle:'Votre prochaine pause gourmande',
+ctaText:'Une envie particulière ? Contactez-nous.',
+ctaButton:'CONTACTER SUR WHATSAPP',
+socialKicker:'SOCIAL EXPERIENCE',
+socialTitleLead:'Restez',
+socialTitleAccent:'connectés',
+socialText:'Entrez dans l’univers Simple. Retrouvez nos actualités, échangez avec nous et découvrez notre univers.',
+socialFollow:'Suivez-nous',
+socialContact:'Contactez-nous',
+socialLocation:'Localisation',
+socialFind:'Nous trouver',
+copyright:'©️ 2026 Groupe M.Simple · Tous droits réservés',
+madeBy:'Site réalisé par'
+},
+
+en:{
+backHome:'Back to restaurant',
+deliveryTitle:'FREE DELIVERY',
+deliveryText:'On all orders · No minimum purchase',
+eyebrow:'SIMPLE · TINGHIR',
+heroTitle:'The Menu',
+heroText:'Generous cooking, authentic flavours and the pleasure of sharing every moment.',
+heroSub:'FRESH · GENEROUS · SIMPLE',
+signature:'HOUSE FAVOURITES',
+favoritesTitle:'Our customers’ favourites.',
+favoritesText:'Discover the flavours that make SIMPLE special.',
+favTag1:'INDULGENCE',
+favTag2:'SIGNATURE',
+favTag3:'FRESHNESS',
+favTag4:'WOOD-FIRED',
+favDesc1:'A house classic, served hot and generously.',
+favDesc2:'A generous and delicious pizza for lovers of authentic flavours.',
+favDesc3:'Freshness, colours and a delicious mix of flavours on your plate.',
+favDesc4:'The pleasure of grilled dishes, enhanced by the character of fire cooking.',
+discover:'YOUR CHOICE',
+favCtaTitle:'Discover all our flavours.',
+favCtaText:'Explore all our flavours in the SIMPLE menu.',
+favCtaButton:'Discover',
+menuTitle:'Explore our menu',
+menuText:'From lighter bites to generous dishes.',
+search:'Search for a dish...',
+empty:'No dishes found.',
+enjoy:'A MOMENT TO SHARE',
+ctaTitle:'Your next delicious break',
+ctaText:'Craving something special? Get in touch.',
+ctaButton:'CONTACT ON WHATSAPP',
+socialKicker:'SOCIAL EXPERIENCE',
+socialTitleLead:'Stay',
+socialTitleAccent:'connected',
+socialText:'Enter the world of Simple. Follow our news, get in touch and discover our universe.',
+socialFollow:'Follow us',
+socialContact:'Contact us',
+socialLocation:'Location',
+socialFind:'Find us',
+copyright:'©️ 2026 Groupe M.Simple · All rights reserved',
+madeBy:'Website by'
+},
+
+ar:{
+backHome:'العودة إلى المطعم',
+deliveryTitle:'التوصيل مجاني',
+deliveryText:'على جميع الطلبات · بدون حد أدنى للطلب',
+eyebrow:'SIMPLE · تنغير',
+heroTitle:'قائمتنا',
+heroText:'أطباق سخية، نكهات أصيلة ومتعة مشاركة أجمل اللحظات.',
+heroSub:'طازج · غني · ببساطة',
+signature:'اختياراتنا المميزة',
+favoritesTitle:'الأطباق المفضلة لدى زبنائنا.',
+favoritesText:'اكتشفوا النكهات التي تجعل SIMPLE مميزاً.',
+favTag1:'لذة المذاق',
+favTag2:'طبق مميز',
+favTag3:'الانتعاش',
+favTag4:'على نار الحطب',
+favDesc1:'طبق كلاسيكي من مطعمنا، يُقدّم ساخناً وبسخاء.',
+favDesc2:'بيتزا غنية وشهية لعشاق النكهات الأصيلة.',
+favDesc3:'انتعاش وألوان ومزيج من النكهات في طبق واحد.',
+favDesc4:'متعة المشاوي مع نكهة الطهي على النار.',
+discover:'اختر ما تشتهيه',
+favCtaTitle:'اكتشف جميع نكهاتنا.',
+favCtaText:'اكتشف جميع نكهاتنا في قائمة SIMPLE.',
+favCtaButton:'اكتشف القائمة',
+menuTitle:'اكتشف قائمتنا',
+menuText:'من الوجبات الخفيفة إلى الأطباق الغنية.',
+search:'ابحث عن طبق...',
+empty:'لم يتم العثور على أطباق.',
+enjoy:'لحظة تستحق المشاركة',
+ctaTitle:'استمتع باستراحتك القادمة',
+ctaText:'لديك طلب أو استفسار؟ تواصل معنا.',
+ctaButton:'تواصل عبر واتساب',
+socialKicker:'تواصل معنا',
+socialTitleLead:'ابقوا',
+socialTitleAccent:'على تواصل',
+socialText:'اكتشفوا عالم SIMPLE. تابعوا جديدنا وتواصلوا معنا وتعرفوا على عالمنا.',
+socialFollow:'تابعونا',
+socialContact:'تواصلوا معنا',
+socialLocation:'موقعنا',
+socialFind:'اعثروا علينا',
+copyright:'©️ 2026 Groupe M.Simple · جميع الحقوق محفوظة',
+madeBy:'إنجاز'
+}
+
+};
+
+/* ================= ARABIC ITEM NAMES ================= */
+
+const itemNames = {
+ar:{
+'Margarita':'مارغريتا',
+'Thon':'تونة',
+'Végétarienne':'نباتية',
+'Poulet':'دجاج',
+'Viande hachée':'لحم مفروم',
+'Saucisse':'نقانق',
+'4 Fromages':'أربعة أجبان',
+'Calzon':'كالزون',
+'4 Saisons':'أربعة فصول',
+'Fruits de Mer':'ثمار البحر',
+'Fruits de mer':'ثمار البحر',
+'Royale':'رويال',
+'Pepperoni':'بيبروني',
+'M-Simple':'M-Simple',
+'Saumon':'سلمون',
+'Mixte':'مشكل',
+'Nuggets':'Nuggets',
+'Cordon Bleu':'كوردون بلو',
+'Végétarien':'نباتي',
+'Fromage':'جبن',
+'Foie':'كبدة',
+'Hamburger':'هامبرغر',
+'Chicken Burger':'برغر الدجاج',
+'Double Chicken Burger':'دبل برغر الدجاج',
+'Burger de Simple':'برغر SIMPLE',
+'Big Burger':'بيغ برغر',
+'Émincé de poulet':'شرائح الدجاج',
+'Émincé de bœuf':'شرائح اللحم',
+'Chicken Crispy':'دجاج مقرمش',
+'Steak de poulet grillé':'ستيك دجاج مشوي',
+'Filet de bœuf':'فيليه لحم',
+'Brochettes de poulet':'كباب الدجاج',
+'Brochettes de saucisse':'كباب النقانق',
+'Brochettes de viande hachée':'كباب اللحم المفروم',
+'Brochettes de viande':'كباب اللحم',
+'Brochettes de foie':'كباب الكبدة',
+'Brochettes mixtes':'كباب مشكلة',
+'Marocaine':'مغربية',
+'Fruits':'فواكه',
+'Niçoise':'نيسواز',
+'César':'سيزر',
+'Avocat & crevettes':'أفوكادو وقمرون',
+'Mexicaine':'مكسيكية',
+'Bolognaise':'بولونيز',
+'Poulet sauce blanche':'دجاج بالكريمة البيضاء',
+'Carbonara':'كاربونارا',
+'Arrabiata':'أرابياتا',
+'Poulet sauce champignon':'دجاج بالفطر',
+'Jambon':'لحم مدخن',
+'Orange':'برتقال',
+'Citron':'ليمون',
+'Banane':'موز',
+'Pomme':'تفاح',
+'Avocat':'أفوكادو',
+'Mangue':'مانجو',
+'Ananas':'أناناس',
+'Fraise':'فراولة',
+'Kiwi':'كيوي',
+'Panaché':'مشكل',
+'Carotte':'جزر',
+'Concombre':'خيار',
+'Betterave':'شمندر',
+'Pêche':'خوخ',
+'Avocat à l’orange':'أفوكادو بالبرتقال',
+'Avocat aux fruits secs':'أفوكادو بالفواكه الجافة',
+'Soda':'مشروب غازي',
+'Eau minérale ½ L':'ماء معدني ½ لتر',
+'Eau minérale 1,5 L':'ماء معدني 1.5 لتر',
+'Oulmès':'أولماس',
+'Boisson énergisante':'مشروب طاقة',
+'Red Bull':'ريد بول',
+'Orangina':'أورانجينا',
+'Supplément':'إضافة',
+'Supplément frites':'إضافة بطاطس',
+'6 pièces de nuggets':'6 قطع ناجتس'
+}
+};
+
+/* ================= HELPERS ================= */
+
+let lang='fr';
+let active='all';
+
+const $ = selector => document.querySelector(selector);
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,character=>({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[character]);
+}
+
+function nameFor(name){
+    return lang==='ar' ? (itemNames.ar[name] || name) : name;
+}
+
+
+
+/* ================= MENU RENDERING ================= */
+
+function renderMenu(){
+
+    const query=$('#search').value.trim().toLocaleLowerCase();
+
+    let found=0;
+
+    $('#menu').innerHTML=categories
+        .filter(category=>active==='all'||active===category.key)
+        .map(category=>{
+
+            const items=category.items.filter(item=>
+                (nameFor(item[0])+' '+item[0]).toLocaleLowerCase().includes(query)
+            );
+
+            if(!items.length)return '';
+
+            found+=items.length;
+
+            const categoryTitle=escapeHTML(category.title[lang]);
+
+            return `
+                <section class="category" id="${category.key}">
+
+                    <div class="cathead">
+<div class="cat-image">
+    <img loading="lazy"
+         class="cat-image-element"
+         src="${escapeHTML(category.image)}"
+         alt="${categoryTitle}"
+         decoding="async">
+</div>
+
+                        <div>
+                            <h3>${categoryTitle}</h3>
+                            <p>
+                                ${items.length}
+                                ${lang==='ar'?'اختيارات':lang==='en'?'choices':'propositions'}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="items">
+
+                        ${items.map(item=>`
+
+                            <article class="item">
+
+                                <div>
+                                    <div class="itemname">${escapeHTML(nameFor(item[0]))}</div>
+
+                                    ${item[2]
+                                        ? `<div class="itemdesc">${escapeHTML(item[2])}</div>`
+                                        : ''
+                                    }
+                                </div>
+
+                                <div class="itemprice">${item[1]} DH</div>
+
+                            </article>
+
+                        `).join('')}
+
+                    </div>
+
+                    ${category.note
+                        ? `<div class="note">${escapeHTML(category.note[lang])}</div>`
+                        : ''
+                    }
+
+                </section>
+            `;
+
+        }).join('');
+
+    $('#empty').style.display=found?'none':'block';
+
+}
+
+/* ================= LANGUAGE SYSTEM ================= */
+
+function setLang(language){
+
+    if(!translations[language])return;
+
+    lang=language;
+
+    document.documentElement.lang=language;
+    document.documentElement.dir=language==='ar'?'rtl':'ltr';
+
+    document.querySelectorAll('[data-i18n]').forEach(element=>{
+
+        const key=element.dataset.i18n;
+        const translation=translations[language][key];
+
+        if(translation!==undefined){
+            element.textContent=translation;
+        }
+
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element=>{
+
+        const key=element.dataset.i18nPlaceholder;
+
+        element.placeholder=translations[language][key] || '';
+
+    });
+
+    $('#currentLanguage').textContent=language.toUpperCase();
+
+    document.querySelectorAll('.language-dropdown button').forEach(button=>{
+
+        button.classList.toggle(
+            'active',
+            button.dataset.lang===language
+        );
+
+    });
+
+    $('#search').setAttribute(
+        'aria-label',
+        translations[language].search
+    );
+
+    renderMenu();
+
+}
+
+/* ================= LANGUAGE DROPDOWN ================= */
+
+const languageSelector=$('.simple-language');
+const languageTrigger=$('#languageTrigger');
+
+languageTrigger.addEventListener('click',()=>{
+
+    const isOpen=languageSelector.classList.toggle('open');
+
+    languageTrigger.setAttribute('aria-expanded',String(isOpen));
+
+});
+
+document.querySelectorAll('.language-dropdown button').forEach(button=>{
+
+    button.addEventListener('click',()=>{
+
+        setLang(button.dataset.lang);
+
+        languageSelector.classList.remove('open');
+
+        languageTrigger.setAttribute('aria-expanded','false');
+
+    });
+
+});
+
+document.addEventListener('click',event=>{
+
+    if(!languageSelector.contains(event.target)){
+
+        languageSelector.classList.remove('open');
+
+        languageTrigger.setAttribute('aria-expanded','false');
+
+    }
+
+});
+
+document.addEventListener('keydown',event=>{
+
+    if(event.key==='Escape'){
+
+        languageSelector.classList.remove('open');
+
+        languageTrigger.setAttribute('aria-expanded','false');
+
+        languageTrigger.focus();
+
+    }
+
+});
+
+/* ================= SEARCH ================= */
+
+$('#search').addEventListener('input',renderMenu);
+
+/* ================= BACK TO TOP ================= */
+
+const topButton=$('#top');
+
+window.addEventListener('scroll',()=>{
+
+    topButton.style.display=window.scrollY>450?'grid':'none';
+
+},{passive:true});
+
+topButton.addEventListener('click',()=>{
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+
+});
+
+/* ================= INITIALIZATION ================= */
+
+setLang('fr');
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
+<title>La Carte | O’Atelier Tinghir</title>
+<meta name="description" content="Découvrez la carte digitale O’Atelier Tinghir : pizzas, grillades, salades, pâtes, burgers, boissons et spécialités.">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#111111;
+  --surface2:#171717;
+  --amber:#f59e0b;
+  --gold:#d7ad65;
+  --text:#f8f5ef;
+  --muted:#a7a29a;
+  --line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  line-height:1.65;
+}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1240px,calc(100% - 32px));margin:auto}
+.serif{font-family:"Playfair Display",serif}
+.eyebrow{
+  color:var(--amber);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:.72rem;
+  font-weight:700;
+}
+
+/* NAVIGATION */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.nav{
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand,.footer-brand{
+  font-family:"Playfair Display",serif;
+  font-size:1.4rem;
+  letter-spacing:.05em;
+}
+.brand span,.footer-brand span{color:var(--amber)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.lang-select{
+  max-width:120px;
+  padding:9px;
+  border-radius:30px;
+  background:#141414;
+  border:1px solid var(--line);
+  color:white;
+}
+.back-main,.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:30px;
+  padding:10px 15px;
+  font-weight:700;
+  font-size:.84rem;
+}
+.back-main{
+  border:1px solid #8f671e;
+  color:var(--gold);
+  transition:background .2s ease,color .2s ease;
+}
+.back-main:hover{background:var(--amber);color:#17110a}
+
+/* HERO */
+.hero{
+  min-height:440px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  isolation:isolate;
+  background:#17130d url("../images/acceuilleo.webp") center/cover no-repeat;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.88));
+}
+.hero-content{padding:70px 0;max-width:850px}
+.hero h1{
+  font:600 clamp(2.8rem,7vw,5.4rem)/1.1 "Playfair Display",serif;
+  margin:15px 0 20px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:590px;margin:auto;color:#e1dcd2}
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+.btn-primary{background:var(--amber);color:#17110a}
+.btn-primary:hover{background:#ffc04b}
+.btn-outline{border:1px solid #ffffff70;background:#0005}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* INTRO + SEARCH */
+.intro{text-align:center;padding:58px 0 20px}
+.intro h2{
+  font:600 clamp(2rem,4vw,3.1rem)/1.2 "Playfair Display",serif;
+  margin:10px 0;
+}
+.intro p{color:var(--muted);max-width:650px;margin:auto}
+.tools{padding:25px 0 35px}
+.search-wrap{max-width:600px;margin:auto;position:relative}
+.search-icon{
+  position:absolute;
+  left:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font-size:1.5rem;
+  pointer-events:none;
+}
+.search{
+  width:100%;
+  padding:15px 18px 15px 45px;
+  background:#121212;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:40px;
+  outline:none;
+}
+.search:focus{border-color:var(--amber)}
+.result-count{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+/* CATEGORY CARDS */
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  padding-bottom:70px;
+}
+.category-card{
+  min-width:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.category-card:hover{
+  transform:translateY(-4px);
+  border-color:#f59e0b80;
+}
+.category-photo{
+  height:215px;
+  position:relative;
+  background:#201b12;
+  overflow:hidden;
+}
+.category-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.category-card:hover .category-photo img{transform:scale(1.04)}
+.category-number{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#000a;
+  border:1px solid #ffffff40;
+  padding:4px 10px;
+  border-radius:30px;
+  font-size:.72rem;
+}
+.category-info{padding:20px}
+.category-info h3{
+  font:600 1.5rem/1.25 "Playfair Display",serif;
+  margin:0 0 8px;
+}
+.category-info p{
+  color:var(--muted);
+  font-size:.86rem;
+  margin:0 0 18px;
+  min-height:44px;
+}
+.category-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.item-count{font-size:.76rem;color:var(--muted)}
+.discover{
+  border:0;
+  border-radius:30px;
+  background:var(--amber);
+  color:#17110a;
+  padding:10px 15px;
+  font-weight:700;
+  font-size:.82rem;
+  transition:background .2s ease,transform .2s ease;
+}
+.discover:hover{background:#ffc04b;transform:translateY(-1px)}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted)}
+
+/* MENU MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000d;
+  padding:15px;
+  overflow-y:auto;
+}
+.modal.open{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+.modal-panel{
+  width:min(820px,100%);
+  margin:auto;
+  background:#101010;
+  border:1px solid #f59e0b60;
+  border-radius:22px;
+  overflow:hidden;
+}
+.modal-head{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#101010f5;
+  padding:18px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.modal-kicker{font-size:.7rem;color:var(--amber);letter-spacing:.14em}
+.modal-head h2{
+  font:600 clamp(1.6rem,4vw,2.3rem)/1.2 "Playfair Display",serif;
+  margin:5px 0 0;
+}
+.close-modal{
+  flex-shrink:0;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:#1b1b1b;
+  color:white;
+  font-size:1.4rem;
+}
+.close-modal:hover{border-color:var(--amber);color:var(--gold)}
+.modal-body{padding:10px 22px 25px}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+.menu-item:last-child{border-bottom:0}
+.item-name{font-weight:600}
+.item-desc{color:var(--muted);font-size:.82rem;margin-top:3px}
+.item-price{color:var(--gold);font-weight:700;white-space:nowrap}
+.modal-bottom{padding:0 22px 22px}
+.modal-back{border:1px solid var(--line);background:#191919;color:white}
+.modal-back:hover{border-color:var(--amber);color:var(--gold)}
+
+/* PREMIUM FOOTER */
+.site-footer{
+  position:relative;
+  overflow:hidden;
+  margin-top:20px;
+  padding:62px 0 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.09),transparent 58%),
+    linear-gradient(180deg,#10100f 0%,#080808 100%);
+  border-top:1px solid rgba(215,173,101,.35);
+}
+.site-footer:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(240px,50%);
+  height:1px;
+  background:linear-gradient(90deg,transparent,#f59e0b,transparent);
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:35px;
+  padding-bottom:38px;
+}
+.footer-brand{
+  display:inline-block;
+  font-size:1.8rem;
+  letter-spacing:.08em;
+}
+.footer-description{
+  max-width:330px;
+  color:var(--muted);
+  font-size:.9rem;
+  margin:12px 0 18px;
+}
+.footer-heading{
+  color:var(--gold);
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  margin:5px 0 17px;
+}
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  margin:0;
+}
+.footer-links a{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#c4bfb5;
+  font-size:.87rem;
+  transition:color .2s ease,transform .2s ease;
+}
+.footer-links a:hover{color:var(--gold);transform:translateX(3px)}
+.footer-mark{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border:1px solid var(--amber);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--line);
+  padding-top:19px;
+}
+.footer-note{color:#817c73;font-size:.76rem;margin:0}
+.footer-credit{color:#aaa398;font-size:.76rem}
+.footer-credit span{color:var(--gold)}
+
+/* WHATSAPP FLOATING */
+.floating-whatsapp{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:100;
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#25D366;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.floating-whatsapp:hover{
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 12px 32px rgba(37,211,102,.28);
+}
+.floating-whatsapp svg{width:32px;height:32px;display:block;fill:currentColor}
+
+/* BACK TO TOP */
+.to-top{
+  position:fixed;
+  right:28px;
+  bottom:92px;
+  z-index:30;
+  width:42px;
+  height:42px;
+  border:1px solid #f59e0b80;
+  border-radius:50%;
+  background:#161616;
+  color:var(--gold);
+  font-size:1.2rem;
+  display:none;
+}
+.to-top.visible{display:block}
+.to-top:hover{background:var(--amber);color:#17110a}
+
+/* RTL */
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .search-icon{left:auto;right:18px}
+[dir="rtl"] .search{padding:15px 45px 15px 18px}
+[dir="rtl"] .category-number{left:auto;right:12px}
+[dir="rtl"] .floating-whatsapp{right:auto;left:20px}
+[dir="rtl"] .to-top{right:auto;left:28px}
+[dir="rtl"] .footer-top{text-align:right}
+[dir="rtl"] .footer-links{align-items:flex-start}
+[dir="rtl"] .footer-links a:hover{transform:translateX(-3px)}
+
+@media(max-width:900px){
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:720px){
+  .site-footer{padding-top:45px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .footer-about{grid-column:1/-1}
+  .footer-bottom{justify-content:center;text-align:center}
+}
+@media(max-width:560px){
+  .container{width:calc(100% - 26px)}
+  .nav{min-height:64px}
+  .brand{font-size:1.15rem}
+  .nav-actions{gap:5px}
+  .back-main{font-size:.72rem;padding:9px}
+  .lang-select{max-width:98px;font-size:.75rem;padding:8px 4px}
+  .hero{min-height:410px}
+  .hero-content{padding:60px 8px}
+  .hero h1{font-size:clamp(2.5rem,12vw,3.8rem)}
+  .intro{padding-top:42px}
+  .category-grid{grid-template-columns:1fr;gap:17px;padding-bottom:50px}
+  .category-photo{height:230px}
+  .modal{padding:8px}
+  .modal-panel{border-radius:17px}
+  .modal-head{padding:15px}
+  .modal-body{padding:8px 16px 20px}
+  .menu-item{gap:10px;padding:14px 0}
+  .floating-whatsapp{width:56px;height:56px;right:16px;bottom:16px}
+  [dir="rtl"] .floating-whatsapp{right:auto;left:16px}
+}
+@media(max-width:420px){
+  .footer-top{grid-template-columns:1fr;gap:25px}
+  .footer-about{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="../oatelier.html">O’<span>ATELIER</span></a>
+    <div class="nav-actions">
+      <select class="lang-select" id="language" aria-label="Choisir la langue">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="ar">🇲🇦 العربية</option>
+      </select>
+      <a class="back-main" href="../oatelier.html">
+        <span aria-hidden="true">↩</span>
+        <span data-i18n="back">Page principale</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow" data-i18n="heroEyebrow">O’ATELIER · TINGHIR</div>
+      <h1 data-i18n="heroTitle">Le goût de<br><span>l’exception.</span></h1>
+      <p data-i18n="heroText">
+        Des saveurs généreuses, des recettes gourmandes et une expérience à savourer à chaque instant.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#carte" data-i18n="explore">Explorer la carte ↓</a>
+        <a class="btn btn-outline" href="../oatelier.html" data-i18n="backRestaurant">Retour au restaurant</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro container" id="carte">
+    <div class="eyebrow" data-i18n="eyebrow">NOTRE SÉLECTION</div>
+    <h2 data-i18n="sectionTitle">La carte, à votre rythme.</h2>
+    <p data-i18n="sectionText">
+      Choisissez une catégorie pour découvrir toutes nos propositions et leurs prix.
+    </p>
+  </section>
+
+  <section class="tools container" aria-label="Recherche">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" class="search" type="search" autocomplete="off"
+        placeholder="Rechercher un plat ou une catégorie…"
+        aria-label="Rechercher dans la carte">
+    </div>
+    <div class="result-count" id="resultCount" aria-live="polite"></div>
+  </section>
+
+  <section class="container">
+    <div class="category-grid" id="categoryGrid"></div>
+    <div class="empty" id="emptyState" data-i18n="noResults">
+      Aucun résultat. Essayez un autre mot.
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a class="footer-brand" href="../oatelier.html">O’<span>ATELIER</span></a>
+        <p class="footer-description" data-i18n="footerTagline">
+          Une pause gourmande, une expérience authentique.
+        </p>
+        <p class="footer-note">O’Atelier · Tinghir, Maroc</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="footerContact">Nous contacter</h3>
+        <div class="footer-links">
+          <a href="tel:+212650753920"><span class="footer-mark"></span>+212 650 753 920</a>
+          <a href="https://wa.me/212650753920" target="_blank" rel="noopener noreferrer">
+            <span class="footer-mark"></span>WhatsApp
+          </a>
+          <a href="https://maps.app.goo.gl/DEhE4JpL6MSaFCPc7?g_st=iw"
+             target="_blank" rel="noopener noreferrer">
+            <span class="footer-mark"></span><span data-i18n="location">Notre localisation</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-heading" data-i18n="footerSocial">Suivez-nous</h3>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/caferestoatelier?utm_source=qr"
+             target="_blank" rel="noopener noreferrer">
+            <span class="footer-mark"></span>Instagram
+          </a>
+          <a href="https://www.facebook.com/share/1HsiuFHRFC/?mibextid=wwXIfr"
+             target="_blank" rel="noopener noreferrer">
+            <span class="footer-mark"></span>Facebook
+          </a>
+          <a href="https://www.tiktok.com/@stmoatelier?_r=1&_t=ZS-9AwWJy50I8v"
+             target="_blank" rel="noopener noreferrer">
+            <span class="footer-mark"></span>TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-note" data-i18n="hours">
+        Ouvert tous les jours · 07:00 – 00:00 · Livraison gratuite
+      </p>
+      <p class="footer-note">©️ <span id="year"></span> O’Atelier Tinghir</p>
+       <a href="https://www.instagram.com/veraaagency?stkn=YTduM2E2NTQxYXEx"
+             target="_blank" rel="noopener noreferrer">
+      <p class="footer-credit">
+        <span data-i18n="madeWith">Créé par</span> <span>Veraa Agency</span>
+      </p></a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+<a class="floating-whatsapp" href="https://wa.me/212650753920"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Contacter O’Atelier sur WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.8L1 31l7.4-1.9A15.2 15.2 0 1 0 16 .8Zm0 27.7a12.5 12.5 0 0 1-6.3-1.7l-.5-.3-4.4 1.1 1.2-4.3-.3-.5A12.5 12.5 0 1 1 16 28.5Zm6.9-9.4c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.2 10.2 0 0 1-3-1.9 11.3 11.3 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2-1.2-2.7-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5Z"/>
+  </svg>
+</a>
+
+<div class="modal" id="menuModal" role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker" data-i18n="modalKicker">O’ATELIER · NOTRE CARTE</div>
+        <h2 id="modalTitle">Pizzas</h2>
+      </div>
+      <button class="close-modal" id="closeModal" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body"><ul class="menu-list" id="modalItems"></ul></div>
+    <div class="modal-bottom">
+      <button class="btn modal-back" id="closeModalBottom" data-i18n="close">
+        ← Retour aux catégories
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/*
+  IMPORTANT :
+  Toutes les photos des catégories sont dans :
+ 
+
+  Chaque propriété "image" doit contenir uniquement le nom du fichier.
+*/
+const CATEGORY_IMAGE_PATH = "/images/";
+const FALLBACK_CATEGORY_IMAGE = "../images/pates.webp/";
+
+/* MENU DATA */
+const menu = [
+{id:"breakfast",image:"ftour.webp",items:[
+["Plaisir de matin","30 DH","Confiture, jben, amlou, huile d’olive, boisson chaude, pain grillé"],
+["Tinghir","35 DH","Omelette tomate, huile d’olive, olive noire, olive verte, jus d’orange, boisson chaude"],
+["International","40 DH","2 œufs au plat, 3 pièces de saucisse, olives noires et vertes, huile d’olive, jus d’orange, boisson chaude"],
+["O’Atelier","50 DH","2 œufs au plat, fromage rouge, tranche d’avocat, dinde fumée, salade de fruits, confiture, amlou, jus d’orange, boisson chaude"]]},
+
+{id:"tea",image:"the.webp",items:[
+["Thé à la menthe","12 DH"],["Thé Chamali","12 DH"],["Thé noir / lait","12 DH"],["Verveine / lait","12 DH"],
+["Ice Tea Strawberry","20 DH"],["Ice Tea Citron","20 DH"],["Ice Tea Pêche","20 DH"],["Ice Tea Fruit de la passion","20 DH"]]},
+
+{id:"coffee",image:"cafee.webp",items:[
+["Espresso","12 DH"],["Double Espresso","14 DH"],["Nes-Nes","12 DH"],["Café crème","12 DH"],
+["Café aromatisé","15 DH"],["Café Americano","12 DH"],["Café Bom Bom","15 DH"],
+["Macchiato latte","15 DH"],["Café Marocchino","15 DH"],["Classique Cappuccino","15 DH"],["Viennois Cappuccino","20 DH"]]},
+
+{id:"icecollections",image:"icecollectionss.webp",items:[
+["Ice Americano","20 DH"],["Ice Latte","20 DH"],["Spanish Iced Latte","20 DH"],["Iced Pistachio Latte","20 DH"]]},
+
+{id:"frappuccino",image:"frappuccinooo.webp",items:[
+["Caramel","25 DH"],["Chocolat","25 DH"],["Vanille","25 DH"],["Oreo","25 DH"]]},
+
+{id:"chocolate",image:"chocolat.webp",items:[
+["Chocolat chaud","15 DH"],["Nutella chaud","20 DH"],["Chocolat fondu","25 DH"]]},
+
+{id:"juices",image:"jf.webp",items:[
+["Orange","20 DH"],["Banane","20 DH"],["Pomme","20 DH"],["Avocat","20 DH"],["Ananas","25 DH"],
+["Mangue","25 DH"],["Fraise","25 DH"],["Carotte","20 DH"],["Betterave","20 DH"],["Concombre","20 DH"],["Pêche","25 DH"]]},
+
+{id:"aplaisir",image:"plaisair.webp",items:[
+["Panaché (Tropicale)","30 DH"],["Avocat fruit sec","30 DH"],["Avocat orange","25 DH"],
+["Za3 Za3","35 DH"],["O’Atelier (Énergie)","35 DH"]]},
+
+{id:"orangeshake",image:"jus.webp",items:[
+["Mangue","35 DH"],["Ananas","35 DH"],["O’Atelier","35 DH"]]},
+
+{id:"milkshake",image:"milkshakeS.webp",items:[
+["Chocolat","30 DH"],["Vanille","30 DH"],["Caramel","30 DH"],["Fraise","30 DH"],["Oreo","30 DH"]]},
+
+{id:"smoothies",image:"smoothies.webp",items:[
+["Strawberry","30 DH"],["Mangue","30 DH"],["Piña Colada","35 DH"],["Ananas","30 DH"]]},
+
+{id:"macchiato",image:"macchiato.webp",items:[
+["Virgin","30 DH"],["Fruits de la passion","30 DH"],["Bleu","30 DH"],["Énergie","40 DH"]]}, 
+
+{id:"lemonades",image:"citronnadess.webp",items:[
+["Citron Bom","30 DH"],["Citron + gingembre + pomme verte","35 DH"]]},
+
+{id:"mocktails",image:"mocktails.webp",items:[
+["Piña Colada","35 DH"],["Black Sea","35 DH"],["Blue Hawaiien","35 DH"],["Tropical","35 DH"],
+["Bora Bora","35 DH"],["Bob Marley","30 DH"],["O’Atelier","40 DH"]]},
+
+{id:"detox",image:"detox.webp",items:[
+["Azmatique","35 DH"],["Énergie","35 DH"],["O’Atelier","40 DH"]]},
+
+{id:"wraps",image:"wrapsss.webp",items:[
+["Poulet","25 DH"],["Viande hachée","30 DH"],["Avocat crudités","40 DH"],["Fruits de mer","40 DH"]]},
+
+{id:"sweetcrepes",image:"crepes.webp",items:[
+["Normale","15 DH"],["Banane","20 DH"],["Noix et miel","25 DH"]]},
+
+{id:"savourycrepes",image:"creps.webp",items:[
+["Poulet champignon","30 DH"],["Jambon fromage","30 DH"],["4 fromages","30 DH"]]},
+
+{id:"sandwiches",image:"sandwichs.webp",items:[
+["Poulet","25 DH"],["Merguez","25 DH"],["Viande hachée","30 DH"],["Nugget","30 DH"],
+["Mixte","30 DH"],["Émincé","35 DH"],["O’Atelier","35 DH"]]},
+
+{id:"panini",image:"panini.webp",items:[
+["Fromage","25 DH"],["Thon","25 DH"],["Poulet","25 DH"],["Merguez","25 DH"],
+["Viande hachée","30 DH"],["Mixte","30 DH"],["Nugget","30 DH"]]},
+
+{id:"burgers",image:"burgers.webp",items:[
+["Cheese Burger","30 DH"],["Chicken Burger","30 DH"],["Double Chicken","40 DH"],["Double Cheese","40 DH"],["King Burger","40 DH"]]},
+
+{id:"gratin",image:"gratine.webp",items:[
+["Poulet","40 DH"],["Viande hachée","45 DH"],["Jambon","45 DH"],["Nugget","45 DH"],["Mixte","50 DH"],["Fruit de mer","55 DH"]]},
+
+{id:"pasta",image:"pates.webp",items:[
+["Arrabiata","45 DH","Spaghettis / Penne / Tagliatelles"],
+["Végétarienne","45 DH","Spaghettis / Penne / Tagliatelles"],
+["Thon","45 DH","Spaghettis / Penne / Tagliatelles"],
+["4 fromages","50 DH","Spaghettis / Penne / Tagliatelles"],
+["Carbonara","50 DH","Spaghettis / Penne / Tagliatelles"],
+["Poulet champignon","45 DH","Spaghettis / Penne / Tagliatelles"],
+["Bolognaise","50 DH","Spaghettis / Penne / Tagliatelles"],
+["Fajitas","45 DH","Spaghettis / Penne / Tagliatelles"],
+["Fruit de mer","55 DH","Spaghettis / Penne / Tagliatelles"]]},
+
+{id:"pasticcio",image:"pasticcio.webp",items:[
+["Poulet","35 DH"],["Viande hachée","40 DH"],["Jambon","40 DH"],["Nugget","40 DH"],["Mixte","45 DH"],["Fruit de mer","55 DH"]]},
+
+{id:"tacos",image:"tacos.webp",items:[
+["Merguez","35 DH"],["Poulet","35 DH"],["Viande hachée","40 DH"],["Mixte","40 DH"],["Nugget","40 DH"],["Cordon Bleu","40 DH"],["Royal","45 DH"]]},
+
+{id:"omelettes",image:"omelettes.webp",items:[
+["Omelette nature","13 DH"],["Omelette fromage","15 DH"],["Omelette fromage & dinde fumée","20 DH"],
+["Omelette au khli3","20 DH"],["Omelette Amazigh","20 DH"]]},
+
+{id:"toasts",image:"toasts.webp",items:[
+["Toasts fromage","15 DH"],["Toasts fromage & jambon","20 DH"],["Toasts Holende","25 DH"]]},
+
+{id:"extras",image:"supps.webp",items:[
+["Fromage rouge","5 DH"],["Dinde fumée","10 DH"],["Amlou","4 DH"],["Confiture","4 DH"],
+["Huile d’olive","4 DH"],["Viennoiserie","5 DH"],["Olive noire","4 DH"]]},
+
+{id:"kids",image:"kids.webp",items:[
+["Panini","29 DH"],["Burger","29 DH"],["Pizza","29 DH"]]},
+
+{id:"desserts",image:"desserts.webp",items:[
+["Tiramisu","20 DH"],["Salade de fruits","20 DH"]]},
+
+{id:"plates",image:"plats.webp",items:[
+["Nugget","40 DH"],["Plat saucisse","45 DH"],["Plat poulet farci","55 DH"],["Plat Parmidgana","55 DH"],
+["Plat Chicken","50 DH"],["Steak poulet","55 DH"],["Plat Crispy","55 DH"],["Cordon Bleu","55 DH"],
+["Émincé poulet","55 DH"],["Plate Fingers Hot","50 DH"]]},
+
+{id:"skewers",image:"grillades.webp",items:[
+["Brochettes saucisse","45 DH"],["Brochettes poulet","50 DH"],["Brochette mixte","60 DH"],["Brochette viande hachée","55 DH"]]},
+
+{id:"pizza",image:"pizzas.webp",items:[
+["Margarita","35 DH","Sauce tomate • Mozzarella • Olive noire"],
+["Végétarienne","40 DH","Sauce tomate • Poivron • Oignon • Courgette • Aubergine • Champignon • Tomate cerise • Mozzarella"],
+["Thon","40 DH","Sauce tomate • Thon • Olive noire • Mozzarella"],
+["Poulet","40 DH","Crème fraîche • Poulet • Poivron • Olive noire"],
+["Viande hachée","45 DH","Sauce tomate • Viande hachée • Poivron • Olive noire • Mozzarella"],
+["Calzone","45 DH","Pizza fermée avec mozzarella • Crème fraîche • Champignon • Jambon • Olive noire"],
+["Merguez","45 DH","Sauce tomate • Merguez • Poivron • Olive noire • Mozzarella"],
+["4 fromages","50 DH","Crème fraîche • Mozzarella • Fromage bleu • Fromage rouge • Fromage cheddar"],
+["Fruits de mer","60 DH","Sauce tomate • Fruits de mer • Champignon • Poivron • Olive noire • Mozzarella"],
+["Pizza mixte","50 DH","Poulet • Viande hachée • Merguez"],
+["Pizza Peperoni","70 DH","Pizza fermée avec mozzarella • fromage bleu • fromage rouge • fromage cheddar"],
+["4 saisons","55 DH","Sauce tomate • Poivron • Peperoni • Olive noire • Mozzarella"],
+["Pizza Royal","60 DH"]]},
+
+{id:"salads",image:"salades.webp",items:[
+["Salade marocaine","25 DH"],["Salade Cezar","40 DH"],["Salade Nicoise","35 DH"],
+["Salade mexicaine","35 DH"],["Salade avocat & crevette","55 DH"],["Salade italienne","40 DH"],
+["Salade fruit de mer","50 DH"],["Salade O’Atelier","55 DH"]]},
+
+{id:"drinks",image:"boissons.webp",items:[
+["Eau minérale","20 DH"],["Eau 33","5 DH"],["Soda","13 DH"]]}
+];
+
+/* CATEGORY NAMES: FR / EN / AR */
+const names={
+breakfast:["Petit déjeuner","Breakfast","الفطور"],
+tea:["Thés & Ice Tea","Tea & Iced Tea","الشاي والشاي المثلج"],
+coffee:["Cafés & Cappuccino","Coffee & Cappuccino","القهوة والكابتشينو"],
+icecollections:["Collections glacées","Iced Coffee Collection","القهوة المثلجة"],
+frappuccino:["Frappuccino","Frappuccino","فرابتشينو"],
+chocolate:["Chocolats","Hot Chocolate","الشوكولاتة"],
+juices:["Jus frais","Fresh Juices","العصائر الطازجة"],
+aplaisir:["À plaisir","Fresh Specialties","مشروباتنا المميزة"],
+orangeshake:["Créations fruitées","Fruit Creations","خلطات الفواكه"],
+milkshake:["Milk-shakes","Milkshakes","ميلك شيك"],
+smoothies:["Smoothies","Smoothies","سموثي"],
+macchiato:["Macchiato Virgin","Virgin Macchiato","مشروبات فيرجن"],
+lemonades:["Citronnades","Lemonades","الليموناضة"],
+mocktails:["Mocktails","Mocktails","موكتيلات"],
+detox:["Detox","Detox","ديتوكس"],
+wraps:["Wraps","Wraps","راب"],
+sweetcrepes:["Crêpes sucrées","Sweet Crepes","كريب حلو"],
+savourycrepes:["Crêpes salées","Savory Crepes","كريب مالح"],
+sandwiches:["Sandwichs","Sandwiches","سندويتشات"],
+panini:["Paninis","Panini","بانيني"],
+burgers:["Burgers","Burgers","برغر"],
+gratin:["Gratins","Gratins","غراتان"],
+pasta:["Pâtes","Pasta","المعكرونة"],
+pasticcio:["Pasticcio","Pasticcio","باستيتشيو"],
+tacos:["Tacos","Tacos","طاكوس"],
+omelettes:["Omelettes","Omelettes","أومليط"],
+toasts:["Toasts","Toasts","توست"],
+extras:["suppléments","Extras","إضافات"],
+kids:["Menu enfants","Kids Menu","وجبات الأطفال"],
+desserts:["Desserts","Desserts","حلويات"],
+plates:["Plats","Main Courses","الأطباق"],
+skewers:["Brochettes & grillades","Skewers & Grills","المشاوي"],
+pizza:["Pizzas","Pizzas","بيتزا"],
+salads:["Salades","Salads","سلطات"],
+drinks:["Boissons","Drinks","المشروبات"]
+};
+
+/* CATEGORY DESCRIPTIONS: FR / EN / AR */
+const descriptions={
+breakfast:["Commencez la journée avec gourmandise.","Start your day deliciously.","ابدأ يومك بمذاق لذيذ."],
+tea:["Une pause chaleureuse ou rafraîchissante.","A comforting or refreshing break.","استراحة دافئة أو منعشة."],
+coffee:["Les incontournables du café.","Coffee favourites, made for you.","اختيارات القهوة المفضلة."],
+icecollections:["Le plaisir du café glacé.","The pleasure of iced coffee.","متعة القهوة المثلجة."],
+frappuccino:["Des boissons fraîches et gourmandes.","Cool, indulgent blended drinks.","مشروبات باردة وغنية."],
+chocolate:["Une douceur chocolatée.","Chocolate indulgence.","متعة الشوكولاتة."],
+juices:["Des jus pour une pause fraîche.","Fresh juices for a refreshing break.","عصائر طازجة ومنعشة."],
+aplaisir:["Des créations fruitées à savourer.","Fruit creations to enjoy.","خلطات فواكه للاستمتاع."],
+orangeshake:["Des créations fruitées à découvrir.","Fruit creations to discover.","اكتشف خلطات الفواكه."],
+milkshake:["Des milk-shakes onctueux.","Creamy milkshakes.","ميلك شيك كريمي."],
+smoothies:["Des mélanges fruités et frais.","Fresh fruit blends.","خلطات فواكه منعشة."],
+macchiato:["Des boissons colorées et originales.","Colourful, original drinks.","مشروبات مميزة وملونة."],
+lemonades:["Une touche acidulée et rafraîchissante.","A refreshing citrus twist.","انتعاش بنكهة الحامض."],
+mocktails:["Des créations sans alcool.","Creative alcohol-free drinks.","مشروبات مبتكرة بدون كحول."],
+detox:["Des mélanges pleins de fraîcheur.","Fresh, vibrant blends.","خلطات منعشة."],
+wraps:["Des wraps généreux et savoureux.","Generous, flavourful wraps.","راب غني ولذيذ."],
+sweetcrepes:["Une pause sucrée et délicate.","A sweet little indulgence.","استراحة حلوة ولذيذة."],
+savourycrepes:["Des crêpes salées gourmandes.","Savoury crepes full of flavour.","كريب مالح بنكهة غنية."],
+sandwiches:["Des sandwichs pour toutes les envies.","Sandwiches for every craving.","سندويتشات لكل الأذواق."],
+panini:["Du pain chaud et des garnitures savoureuses.","Warm bread and tasty fillings.","خبز ساخن وحشوات لذيذة."],
+burgers:["Des burgers généreux à découvrir.","Generous burgers to discover.","برغر غني يستحق التجربة."],
+gratin:["Des gratins généreux et fondants.","Rich, comforting gratins.","غراتان غني وشهي."],
+pasta:["Choisissez vos pâtes préférées.","Choose your favourite pasta.","اختر المعكرونة المفضلة لديك."],
+pasticcio:["Une spécialité généreuse.","A generous speciality.","طبق غني وشهي."],
+tacos:["Des tacos préparés selon vos envies.","Tacos made for your cravings.","طاكوس حسب اختيارك."],
+omelettes:["Des omelettes simples et gourmandes.","Simple, delicious omelettes.","أومليط بسيط ولذيذ."],
+toasts:["Des toasts pour une pause gourmande.","Toasts for a tasty break.","توست لاستراحة لذيذة."],
+extras:["Personnalisez votre commande.","Make your order your own.","أضف لمستك الخاصة."],
+kids:["Des choix gourmands pour les enfants.","Tasty choices for kids.","اختيارات لذيذة للأطفال."],
+desserts:["La touche sucrée pour finir.","A sweet finish to your meal.","لمسة حلوة لنهاية وجبتك."],
+plates:["Des plats pour tous les appétits.","Dishes for every appetite.","أطباق تناسب مختلف الأذواق."],
+skewers:["Le plaisir des grillades.","The pleasure of grilled favourites.","متعة المشاوي."],
+pizza:["Découvrez nos pizzas.","Discover our pizzas.","اكتشف البيتزا."],
+salads:["Des salades fraîches et variées.","Fresh, varied salads.","سلطات طازجة ومتنوعة."],
+drinks:["Les boissons pour accompagner votre repas.","Drinks to accompany your meal.","مشروبات ترافق وجبتك."]
+};
+
+/* INTERFACE TRANSLATIONS */
+const text={
+fr:{
+back:"Page principale",
+heroEyebrow:"O’ATELIER · TINGHIR",
+heroTitle:'Le goût de<br><span>l’exception.</span>',
+heroText:"Des saveurs généreuses, des recettes gourmandes et une expérience à savourer à chaque instant.",
+explore:"Explorer la carte ↓",
+backRestaurant:"Retour au restaurant",
+eyebrow:"NOTRE SÉLECTION",
+sectionTitle:"La carte, à votre rythme.",
+sectionText:"Choisissez une catégorie pour découvrir toutes nos propositions et leurs prix.",
+searchPlaceholder:"Rechercher un plat ou une catégorie…",
+noResults:"Aucun résultat. Essayez un autre mot.",
+footerTagline:"Une pause gourmande, une expérience authentique.",
+footerContact:"Nous contacter",
+footerSocial:"Suivez-nous",
+location:"Notre localisation",
+reviews:"Avis Google",
+hours:"Ouvert tous les jours · 07:00 – 00:00 · Livraison gratuite",
+modalKicker:"O’ATELIER · NOTRE CARTE",
+close:"← Retour aux catégories",
+discover:"Découvrir",
+item:"articles",
+result:"catégories affichées",
+madeWith:"Créé avec soin par"
+},
+en:{
+back:"Main page",
+heroEyebrow:"O’ATELIER · TINGHIR",
+heroTitle:'The taste of<br><span>exception.</span>',
+heroText:"Generous flavours, delicious recipes and an experience to savour at every moment.",
+explore:"Explore the menu ↓",
+backRestaurant:"Back to restaurant",
+eyebrow:"OUR SELECTION",
+sectionTitle:"Explore the menu at your pace.",
+sectionText:"Choose a category to discover our dishes and prices.",
+searchPlaceholder:"Search for a dish or category…",
+noResults:"No results. Try another search.",
+footerTagline:"A delicious break, an authentic experience.",
+footerContact:"Contact us",
+footerSocial:"Follow us",
+location:"Our location",
+hours:"Open daily · 07:00 – 00:00 · Free delivery",
+modalKicker:"O’ATELIER · OUR MENU",
+close:"← Back to categories",
+discover:"Discover",
+item:"items",
+result:"categories shown",
+madeWith:"Created with care by"
+},
+ar:{
+back:"الصفحة الرئيسية",
+heroEyebrow:"O'ATELIER · تنغير",
+heroTitle:'مذاق<br><span>الاستثناء.</span>',
+heroText:"نكهات غنية ووصفات شهية وتجربة تستمتع بها في كل لحظة.",
+explore:"اكتشف القائمة ↓",
+backRestaurant:"العودة إلى المطعم",
+eyebrow:"اختياراتنا",
+sectionTitle:"اكتشف قائمتنا على راحتك.",
+sectionText:"اختر فئة لاكتشاف الأطباق والأثمنة.",
+searchPlaceholder:"ابحث عن طبق أو فئة…",
+noResults:"لم يتم العثور على نتائج. جرّب كلمة أخرى.",
+footerTagline:"استراحة شهية وتجربة أصيلة.",
+footerContact:"تواصل معنا",
+footerSocial:"تابعنا",
+location:"موقعنا",
+hours:"مفتوح يومياً · 07:00 – 00:00 · التوصيل مجاني",
+modalKicker:"أو أتيلييه · قائمتنا",
+close:"← العودة إلى الفئات",
+discover:"اكتشف",
+item:"أصناف",
+result:"فئة معروضة",
+madeWith:"أُنجز بعناية من طرف"
+}
+};
+
+const $=id=>document.getElementById(id);
+let language="fr";
+let activeCategory=null;
+let lastFocus=null;
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function tr(key){return text[language][key]||text.fr[key]||key}
+function languageIndex(){return ["fr","en","ar"].indexOf(language)}
+
+function categoryName(category){
+  const translated=names[category.id];
+  return translated?translated[languageIndex()]:category.id;
+}
+
+function categoryDescription(category){
+  const translated=descriptions[category.id];
+  return translated?translated[languageIndex()]:"";
+}
+
+/* Build a safe image URL from the category folder and filename */
+function categoryImageURL(filename){
+  return CATEGORY_IMAGE_PATH + encodeURIComponent(filename);
+}
+
+function renderCategories(){
+  const query=$("search").value.trim().toLocaleLowerCase();
+
+  const visible=menu.filter(category=>{
+    const searchable=[
+      categoryName(category),
+      category.id,
+      ...category.items.flat()
+    ].join(" ").toLocaleLowerCase();
+
+    return searchable.includes(query);
+  });
+
+  $("categoryGrid").innerHTML=visible.map((category,index)=>`
+    <article class="category-card">
+      <div class="category-photo">
+        <img
+    loading="lazy"
+    class="category-visual-image"
+    src="${categoryImageURL(category.image)}"
+    alt="${escapeHTML(categoryName(category))}"
+    decoding="async"
+>
+<span class="category-number">${String(index+1).padStart(2,"0")}</span>
+</div>
+      <div class="category-info">
+        <h3>${escapeHTML(categoryName(category))}</h3>
+        <p>${escapeHTML(categoryDescription(category))}</p>
+
+        <div class="category-footer">
+          <span class="item-count">${category.items.length} ${escapeHTML(tr("item"))}</span>
+          <button class="discover" type="button" data-category="${escapeHTML(category.id)}">
+            ${escapeHTML(tr("discover"))} →
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  $("emptyState").style.display=visible.length?"none":"block";
+  $("resultCount").textContent=`${visible.length} ${tr("result")}`;
+}
+
+function openCategory(id,trigger){
+  const category=menu.find(item=>item.id===id);
+  if(!category)return;
+
+  activeCategory=id;
+  if(trigger)lastFocus=trigger;
+
+  $("modalTitle").textContent=categoryName(category);
+
+  $("modalItems").innerHTML=category.items.map(item=>`
+    <li class="menu-item">
+      <div>
+        <div class="item-name">${escapeHTML(item[0])}</div>
+        ${item[2]?`<div class="item-desc">${escapeHTML(item[2])}</div>`:""}
+      </div>
+      <div class="item-price">${escapeHTML(item[1])}</div>
+    </li>
+  `).join("");
+
+  $("menuModal").classList.add("open");
+  $("menuModal").setAttribute("aria-hidden","false");
+  document.body.classList.add("locked");
+  $("closeModal").focus();
+}
+
+function closeCategory(){
+  $("menuModal").classList.remove("open");
+  $("menuModal").setAttribute("aria-hidden","true");
+  document.body.classList.remove("locked");
+  activeCategory=null;
+
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+}
+
+function applyLanguage(next){
+  language=["fr","en","ar"].includes(next)?next:"fr";
+
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const value=tr(element.dataset.i18n);
+    if(value)element.innerHTML=value;
+  });
+
+  $("search").placeholder=tr("searchPlaceholder");
+
+  $("closeModal").setAttribute(
+    "aria-label",
+    language==="ar"?"إغلاق":language==="en"?"Close":"Fermer"
+  );
+
+  $("toTop").setAttribute(
+    "aria-label",
+    language==="ar"?"العودة إلى الأعلى":
+    language==="en"?"Back to top":"Retour en haut"
+  );
+
+  renderCategories();
+
+  if(activeCategory)openCategory(activeCategory,null);
+}
+
+/* EVENTS */
+$("categoryGrid").addEventListener("click",event=>{
+  const button=event.target.closest("[data-category]");
+  if(button)openCategory(button.dataset.category,button);
+});
+
+$("search").addEventListener("input",renderCategories);
+$("language").addEventListener("change",event=>applyLanguage(event.target.value));
+$("closeModal").addEventListener("click",closeCategory);
+$("closeModalBottom").addEventListener("click",closeCategory);
+
+$("menuModal").addEventListener("click",event=>{
+  if(event.target===$("menuModal"))closeCategory();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&$("menuModal").classList.contains("open")){
+    closeCategory();
+  }
+});
+
+window.addEventListener("scroll",()=>{
+  $("toTop").classList.toggle("visible",window.scrollY>400);
+},{passive:true});
+
+$("toTop").addEventListener("click",()=>{
+  window.scrollTo({
+    top:0,
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
+  });
+});
+
+$("year").textContent=new Date().getFullYear();
+
+renderCategories();
+applyLanguage("fr");
+</script>
+</body>
+</html>
